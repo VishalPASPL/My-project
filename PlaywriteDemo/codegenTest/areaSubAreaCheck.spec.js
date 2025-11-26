@@ -1,0 +1,38 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('http://localhost:8080/realms/aspl-realm/protocol/openid-connect/auth?response_type=code&client_id=aspl-open-id&redirect_uri=http%3A%2F%2Flocalhost%3A3000&code_challenge=SY6IJa4xXlE49eVc9JpA2vII8sKJ98apBqg0jV_9FfY&code_challenge_method=S256&scope=profile+openid&state=customLoginState');
+  await page.getByRole('textbox', { name: 'Username or email' }).fill('companyAdmin');
+  await page.getByRole('textbox', { name: 'Password' }).click();
+  await page.getByRole('textbox', { name: 'Password' }).fill('12345');
+  await page.getByRole('button', { name: 'Sign In' }).click();
+  await page.goto('http://localhost:3000/');
+  await page.locator('div').filter({ hasText: 'AMS' }).nth(4).click();
+  await page.getByRole('menuitem', { name: 'Admin' }).getByTestId('ArrowDropDownIcon').click();
+  await page.getByRole('menuitem', { name: 'Audit Masters' }).click();
+  await page.locator('.MuiPaper-root.MuiPaper-elevation.MuiPaper-rounded.MuiPaper-elevation8.MuiPopover-paper.css-19y6sfe-MuiPaper-root-MuiPopover-paper > div > .MuiButtonBase-root > .MuiSvgIcon-root').first().click();
+  await page.getByRole('menuitem', { name: 'Create' }).click();
+  await page.getByRole('textbox', { name: 'Area' }).fill('Demo Testing Area 2');
+  await page.getByRole('combobox', { name: 'Status' }).click();
+  await page.getByRole('option', { name: 'Active', exact: true }).click();
+  await page.getByRole('button', { name: 'Submit' }).click();
+  await page.getByRole('menuitem', { name: 'Admin' }).getByTestId('ArrowDropDownIcon').click();
+  await page.getByRole('menuitem', { name: 'Audit Masters' }).click();
+  await page.getByRole('menuitem', { name: 'Area', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'View List' }).click();
+  await page.getByRole('menuitem', { name: 'Admin' }).click();
+  await page.getByRole('menuitem', { name: 'Audit Masters' }).click();
+  await page.getByRole('menuitem', { name: 'Subarea' }).click();
+  await page.getByRole('menuitem', { name: 'View List' }).click();
+  await page.getByRole('menuitem', { name: 'Admin' }).getByTestId('ArrowDropDownIcon').click();
+  await page.getByRole('menuitem', { name: 'Audit Masters' }).click();
+  await page.getByRole('menuitem', { name: 'Subarea' }).click();
+  await page.getByRole('menuitem', { name: 'Create' }).click();
+  await page.getByRole('combobox', { name: 'Area' }).click();
+  await page.getByRole('option', { name: 'Demo Testing Area 2' }).click();
+  await page.getByRole('textbox', { name: 'Subarea' }).click();
+  await page.getByRole('textbox', { name: 'Subarea' }).fill('Demo Sub Area Testing 2');
+  await page.getByRole('combobox', { name: 'Status' }).click();
+  await page.getByRole('option', { name: 'Active', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Admin' }).click();
+});
